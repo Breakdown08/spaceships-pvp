@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b670n2jkrvq2q"]
+
+[ext_resource type="Script" path="res://addons/Abilities/Base/BaseAbility.cs" id="1_7vblu"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="BaseAbility" type="Node" parent="."]
+script = ExtResource("1_7vblu")
