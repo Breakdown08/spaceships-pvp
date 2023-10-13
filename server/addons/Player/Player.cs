@@ -10,51 +10,33 @@ public partial class Player : RigidBody2D
 	double rotationSpeed = 700;
 
 	private EngineThrustEnum _engineThrust = EngineThrustEnum.IDLE;
-	public EngineThrustEnum EngineThrust 
-	{ 
-		get { return _engineThrust; } 
-		set { 
-				_engineThrust = value;
-				EmitSignal(SignalName.EngineThrustChanged);
-        } 
-	}
-	private YawEnum _yaw;
-	public YawEnum Yaw { get; set; } = YawEnum.IDLE;
+	public EngineThrustEnum EngineThrust { get { return _engineThrust; } set { _engineThrust = value; EmitSignal(SignalName.EngineThrustChanged); } }
+	private YawEnum _yaw = YawEnum.IDLE;
+	public YawEnum Yaw { get { return _yaw; } set { _yaw = value; EmitSignal(SignalName.YawChanged); } }
 
-    [Signal]
-    public delegate void EngineThrustChangedEventHandler();
-    [Signal]
-    public delegate void YawChangedEventHandler();
+	[Signal]
+	public delegate void EngineThrustChangedEventHandler();
+	[Signal]
+	public delegate void YawChangedEventHandler();
 
-    public override void _Ready()
+	public override void _Ready()
 	{
 		EngineThrustChanged += OnEngineThrustChanged;
+		YawChanged += OnYawChanged;
 	}
 
-    private void OnEngineThrustChanged()
-    {
-        
-    }
-
-    public void TurnToTheSide(YawEnum side)
+	private void OnYawChanged()
 	{
-        EngineYaw = side;
+		ApplyTorqueImpulse((float)rotationSpeed * (int)Yaw);
 	}
 
-	public void HandlePlayerActionMovement(double delta)
+	private void OnEngineThrustChanged()
 	{
-		if (engineYaw == (int)YawEnum.LEFT)
-		{
-			//ApplyTorqueImpulse(-rotationSpeed * delta);
-		}
-		if (engineYaw == (int)YawEnum.RIGHT)
-		{
-			//ApplyTorqueImpulse(rotationSpeed * delta);
-		}
+		
 	}
 
 	public override void _Process(double delta)
 	{
-		HandlePlayerActionMovement(delta);
+
 	}
 }

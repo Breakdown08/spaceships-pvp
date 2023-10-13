@@ -1,3 +1,6 @@
 # Godot C# 4+ specific ignores
 .godot/
 .vs/
+data_*/
+*.exe
+*.pck

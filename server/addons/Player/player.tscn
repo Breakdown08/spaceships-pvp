@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://doev2a6bk8xyr"]
+[gd_scene load_steps=5 format=3 uid="uid://doev2a6bk8xyr"]
 
 [ext_resource type="Script" path="res://addons/Player/Player.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://ci4e3y6vwsu1y" path="res://icon.svg" id="2_sr6kq"]
 
 [sub_resource type="RectangleShape2D" id="2"]
 
@@ -8,7 +9,6 @@
 size = Vector2(7.741, 2.624)
 
 [node name="Player" type="RigidBody2D"]
-position = Vector2(516, 77)
 gravity_scale = 0.0
 script = ExtResource("1")
 
@@ -20,3 +20,8 @@ shape = SubResource("2")
 modulate = Color(1, 0, 0, 1)
 scale = Vector2(6, 6)
 shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -15.705)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sr6kq")

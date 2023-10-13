@@ -10,10 +10,12 @@ public partial class WeaponAbility : BaseAbility
 	}
 }
 
+#if TOOLS
 public partial class BaseAbilityNode : EditorPlugin
 {
-    public void RegisterWeaponAbility()
-    {
-        AddAbilityNode(nameof(WeaponAbility));
-    }
+	public void RegisterWeaponAbility()
+	{
+		AddAbilityNode(nameof(WeaponAbility));
+	}
 }
+#endif
