@@ -33,4 +33,9 @@ public partial class BaseAbility : Node
 			performed?.Invoke();
 		}
 	}
+
+	public override void _Process(double delta)
+	{
+		GD.Print("BASE");
+	}
 }
