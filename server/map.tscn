@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://b670n2jkrvq2q"]
+
+[ext_resource type="PackedScene" path="res://addons/CustomPolygon/static_body_polygon.tscn" id="1_i1x2k"]
+[ext_resource type="PackedScene" uid="uid://doev2a6bk8xyr" path="res://addons/Player/player.tscn" id="2_ybeva"]
+
+[node name="Map" type="Node2D"]
+
+[node name="Border" parent="." instance=ExtResource("1_i1x2k")]
+polygon = PackedVector2Array(62, 32, 59, 263, 57, 611, 1104, 614, 1103, 47, 1037, 44, 1037, 552, 121, 563, 115, 64, 1001, 65, 996, 10)
+
+[node name="Player" parent="." instance=ExtResource("2_ybeva")]
+position = Vector2(543, 268)

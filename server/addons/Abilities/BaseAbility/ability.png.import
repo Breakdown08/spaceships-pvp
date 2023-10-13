@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsdaff66c0ipi"
-path="res://.godot/imported/ability.png-f124ed2431c01193c5672f14c637293f.ctex"
+path="res://.godot/imported/ability.png-0c9ef562dcc7c80c20aff4e613cad492.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/Abilities/Base/ability.png"
-dest_files=["res://.godot/imported/ability.png-f124ed2431c01193c5672f14c637293f.ctex"]
+source_file="res://addons/Abilities/BaseAbility/ability.png"
+dest_files=["res://.godot/imported/ability.png-0c9ef562dcc7c80c20aff4e613cad492.ctex"]
 
 [params]
 

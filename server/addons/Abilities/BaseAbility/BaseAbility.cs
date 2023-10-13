@@ -36,6 +36,6 @@ public partial class BaseAbility : Node
 
 	public override void _Process(double delta)
 	{
-		GD.Print("BASE");
+
 	}
 }
