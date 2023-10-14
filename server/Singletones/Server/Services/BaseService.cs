@@ -10,11 +10,10 @@ namespace SpaceShipsServer.Server
 	public abstract class BaseService<T> where T: BaseService<T>
 	{
 		public static T Instance { get; private set; }
-		public Server Server { get; private set; }
+		public double Delta { get {  return Server.Instance.Delta; } }
 		public virtual void _Init() { }
-		public BaseService(Server server) 
+		public BaseService() 
 		{
-			Server = server;
 			Instance = (T)this;
 			_Init();
 		}

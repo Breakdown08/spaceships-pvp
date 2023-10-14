@@ -11,6 +11,8 @@ size = Vector2(7.741, 2.624)
 [node name="Player" type="RigidBody2D"]
 gravity_scale = 0.0
 script = ExtResource("1")
+engineSpeed = 3000.0
+rotationSpeed = 1000.0
 
 [node name="Head" type="CollisionShape2D" parent="."]
 position = Vector2(0, -30)

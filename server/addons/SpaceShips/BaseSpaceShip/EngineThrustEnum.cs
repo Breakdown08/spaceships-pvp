@@ -3,7 +3,7 @@ using System;
 
 public enum EngineThrustEnum
 {
-	REVERSE = -1,
+    DIRECT = -1,
 	IDLE = 0,
-	DIRECT = 1,
+	REVERCE = 1,
 }

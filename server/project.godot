@@ -15,6 +15,10 @@ run/main_scene="res://map.tscn"
 config/features=PackedStringArray("4.1", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Server="*res://Singletones/Server/Server.cs"
+
 [dotnet]
 
 project/assembly_name="SpaceShipsServer"

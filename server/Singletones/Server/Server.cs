@@ -4,8 +4,10 @@ using System.Collections.Generic;
 
 namespace SpaceShipsServer.Server
 {
-    public partial class Server : Node
+	public partial class Server : Node
 	{
+		public static Server Instance { get; private set; }
+		public double Delta { get; private set; }
 		public const int PORT = 5005;
 		WebSocketMultiplayerPeer peer;
 		public SceneMultiplayer _multiplayer = new SceneMultiplayer();
@@ -14,8 +16,8 @@ namespace SpaceShipsServer.Server
 		private void CollectServices()
 		{
 			AddChild(new EventBus());
-			services.Add(new PeerService(this));
-			services.Add(new PlayerService(this));
+			services.Add(new PeerService());
+			services.Add(new PlayerService());
 		}
 
 		private void Create()
@@ -29,8 +31,14 @@ namespace SpaceShipsServer.Server
 
 		public override void _Ready()
 		{
+			Instance = this;
 			Create();
 			CollectServices();
+		}
+
+		public override void _PhysicsProcess(double delta)
+		{
+			Delta = delta;
 		}
 	}
 }

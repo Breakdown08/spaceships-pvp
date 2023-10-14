@@ -5,22 +5,11 @@ using System.Runtime.CompilerServices;
 
 namespace SpaceShipsServer.Server
 {
-	public partial class Server: Node
-	{
-		[Rpc]
-		public void RPCInput(params object[] args)
-		{
-			GD.Print("RPC IS WORKING!");
-		}
-	}
-
 	public class PeerService : BaseService<PeerService>
 	{
-		public PeerService(Server server) : base(server) { }
-
 		private void OnPeerConnected(long id)
 		{
-			
+			GD.Print("Peer connected: ", id);
 		}
 
 		private void OnPeerDisconnected(long id)
@@ -35,9 +24,9 @@ namespace SpaceShipsServer.Server
 
 		public override void _Init()
 		{
-			Server._multiplayer.PeerConnected += OnPeerConnected;
-			Server._multiplayer.PeerDisconnected += OnPeerDisconnected;
-			Server._multiplayer.PeerPacket += OnPacketReceived;
+			Server.Instance._multiplayer.PeerConnected += OnPeerConnected;
+			Server.Instance._multiplayer.PeerDisconnected += OnPeerDisconnected;
+			Server.Instance._multiplayer.PeerPacket += OnPacketReceived;
 		}
 	}
 }
