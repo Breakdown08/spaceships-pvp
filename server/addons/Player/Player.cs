@@ -29,12 +29,12 @@ public partial class Player : RigidBody2D
 
 	private void OnYawChanged()
 	{
-		ApplyTorqueImpulse((float)rotationSpeed * (int)Yaw); //заменить на что то другое
+		ApplyTorqueImpulse((float)rotationSpeed * (int)Yaw);
 	}
 	
 	private void OnEngineThrustChanged()
 	{
-		ApplyForce(Transform.Y * (int)EngineThrust * (float)engineSpeed * (float)PlayerService.Instance.Delta); //угомонить балят
+		ApplyForce(Transform.Y * (int)EngineThrust * (float)engineSpeed * (float)PlayerService.Instance.Delta);
 	}
 
 	public override void _Process(double delta)
