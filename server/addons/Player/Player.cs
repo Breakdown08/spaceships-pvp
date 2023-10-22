@@ -53,8 +53,8 @@ public partial class Player : RigidBody2D
 	}
 
 
-    public override void _IntegrateForces(PhysicsDirectBodyState2D state)
-    {
+	public override void _IntegrateForces(PhysicsDirectBodyState2D state)
+	{
 		//if (Math.Abs(state.LinearVelocity.Length()) >= 10.0)
 		//{
 		//	//GD.Print(state.LinearVelocity.ToString());
@@ -62,7 +62,7 @@ public partial class Player : RigidBody2D
 		//	//this.newSpeed = this.maxSpeed;
 		//	//state.LinearVelocity = Vector2.Zero;
 		//}
-    }
+	}
 }
 
 

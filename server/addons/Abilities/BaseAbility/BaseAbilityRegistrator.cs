@@ -11,6 +11,7 @@ public partial class BaseAbilityNode : EditorPlugin
 		AddAbilityNode(nameof(MovableAbility));
 		AddAbilityNode(nameof(WeaponAbility));
 		AddAbilityNode(nameof(ShieldAbility));
+		AddAbilityNode(nameof(MagicAbility));
 	}
 }
 #endif
