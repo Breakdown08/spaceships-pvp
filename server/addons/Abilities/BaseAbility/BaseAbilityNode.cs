@@ -9,20 +9,7 @@ using System.Reflection;
 public partial class BaseAbilityNode : EditorPlugin
 {
 	public const string ICON_TEXTURE_PATH = "res://addons/Abilities/BaseAbility/ability.png";
-    private const string REGISTERED = "Register";
-
-    public IEnumerable<string> GetChildAbilites()
-	{
-		List<string> list = new List<string>();
-		Type type = typeof(BaseAbilityNode);
-		List<MethodInfo> methods = type.GetMethods().Where(x => x.Name.Contains(REGISTERED)).ToList();
-		foreach (MethodInfo method in methods)
-		{
-			list.Add(method.Name.Replace(REGISTERED, ""));
-		}
-		list.Remove("BaseAbility");
-		return list;
-	}
+	private List<string> _registeredAbilities = new List<string>();
 
 	public void AddAbilityNode(string className, string iconTexturePath = ICON_TEXTURE_PATH)
 	{
@@ -31,24 +18,19 @@ public partial class BaseAbilityNode : EditorPlugin
 		AddCustomType(className, nameof(Node), script, texture);
 	}
 
-	public void RegisterBaseAbility()
-	{
-		AddAbilityNode(nameof(BaseAbility));
-	}
-
 	public override void _EnterTree()
 	{
-		RegisterBaseAbility();
-		foreach (var ability in GetChildAbilites()) 
-		{
-			Call(REGISTERED + ability);
-		}
+		RegisterAbilities();
 	}
 
 	public override void _ExitTree()
 	{
-		foreach (var ability in GetChildAbilites())
+		foreach (var ability in _registeredAbilities)
 		{
+			if (ability == nameof(BaseAbility))
+			{
+				continue;
+			}
 			RemoveCustomType(ability);
 		}
 		RemoveCustomType(nameof(BaseAbility));

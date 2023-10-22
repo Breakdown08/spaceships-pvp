@@ -11,13 +11,3 @@ public partial class MovableAbility : BaseAbility
 
 	}
 }
-
-#if TOOLS
-public partial class BaseAbilityNode : EditorPlugin
-{
-	public void RegisterMovableAbility()
-	{
-		AddAbilityNode(nameof(MovableAbility));
-	}
-}
-#endif
