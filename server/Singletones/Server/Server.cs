@@ -18,6 +18,7 @@ namespace SpaceShipsServer.Server
 			AddChild(new EventBus());
 			services.Add(new PeerService());
 			services.Add(new PlayerService());
+			services.Add(new StorageService());
 		}
 
 		private void Create()

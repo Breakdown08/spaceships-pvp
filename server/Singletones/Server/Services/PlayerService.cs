@@ -32,6 +32,7 @@ namespace SpaceShipsServer.Server
 			Player player = (Player)Server.Instance.GetTree().Root.GetNode("/root/Map/Player");
 			player.idPeer = idPeer;
 			listOfPlayers.Add(idPeer, player);
+			StorageService.Instance.Ships.Get("SuperShip1");
 		}
 
 		public void RemovePlayer(long idPeer)
