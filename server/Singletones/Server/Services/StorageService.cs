@@ -8,7 +8,7 @@ namespace SpaceShipsServer.Server
 {
 	public class StorageService : BaseService<StorageService>
 	{
-		public ShipStorage Ships {get; private set;} = new ShipStorage();
-	}
+        public ShipStorage Ships { get; private set; } = new ShipStorage();
+    }
 }
 

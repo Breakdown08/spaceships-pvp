@@ -1,12 +1,10 @@
 using Godot;
 using System;
 
-public partial class ShipStorage : BaseSceneStorage
+public class ShipStorage : BaseSceneStorage
 {
-	public override void _CollectScenes()
+	public override void _Init()
 	{
-		//Add("SuperShip1", "");
-		//Add("SuperShip2", "");
-		//Add("SuperShip3", "");
+		Add<Ship1>("res://addons/SpaceShips/Ship1/ship_1.tscn");
 	}
 }

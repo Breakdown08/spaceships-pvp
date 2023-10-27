@@ -2,27 +2,25 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class BaseSceneStorage : Node
+public abstract class BaseSceneStorage
 {
-	public Dictionary<string, PackedScene> Storage {get; private set;}
+	private Dictionary<string, PackedScene> _storage = new Dictionary<string, PackedScene>();
 
-	public override void _Ready()
+	public virtual void _Init() { }
+
+	public BaseSceneStorage()
 	{
-		Storage = new Dictionary<string, PackedScene>();
-		_CollectScenes();
-		//PackedScene test = ResourceLoader.Load("") as PackedScene;
-		//test.Instantiate() as ;
+		_Init();
 	}
 
-	public void Add(string name, string pathToScene)
+	public void Add<T>(string pathToScene)
 	{
-		Storage.Add(name, ResourceLoader.Load(pathToScene) as PackedScene);
+        _storage.Add(typeof(T).FullName, ResourceLoader.Load(pathToScene) as PackedScene);
 	}
 
-	public virtual void _CollectScenes() {}
-
-	public PackedScene Get(string name)
+	public PackedScene Get<T>()
 	{
-		return Storage[name];
+		return _storage[typeof(T).FullName];
 	}
 }
+
