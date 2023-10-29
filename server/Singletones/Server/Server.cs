@@ -35,11 +35,20 @@ namespace SpaceShipsServer.Server
 			Instance = this;
 			Create();
 			CollectServices();
+			InitStorage();
 		}
 
 		public override void _PhysicsProcess(double delta)
 		{
 			Delta = delta;
+		}
+
+		public override void _Process(double delta)
+		{
+			if (Input.IsActionJustPressed("ui_accept"))
+			{
+				
+			}
 		}
 	}
 }

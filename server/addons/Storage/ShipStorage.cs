@@ -5,6 +5,8 @@ public class ShipStorage : BaseSceneStorage
 {
 	public override void _Init()
 	{
-		Add<Ship1>("res://addons/SpaceShips/Ship1/ship_1.tscn");
+		generalPath = "res://addons/SpaceShips/";
+
+		Register<Ship1>();
 	}
 }

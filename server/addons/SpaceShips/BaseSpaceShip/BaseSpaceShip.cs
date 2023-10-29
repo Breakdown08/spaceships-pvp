@@ -27,7 +27,7 @@ public partial class BaseSpaceShip : RigidBody2D
 		{
 			Server.Instance.Rpc(nameof(Server.Instance.UpdatePlayerTransform),
 				idPeer, Position, RotationDegrees);
-			GD.Print(LinearVelocity);
+			//GD.Print(LinearVelocity);
 		}
 	}
 

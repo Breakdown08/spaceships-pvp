@@ -25,13 +25,33 @@ namespace SpaceShipsServer.Server
 
 	public class PlayerService : BaseService<PlayerService>
 	{
-		public Dictionary<long, Player> listOfPlayers = new Dictionary<long, Player>();
+		public Dictionary<long, BaseSpaceShip> listOfPlayers = new Dictionary<long, BaseSpaceShip>();
 		
-		public void CreatePlayer(long idPeer)
+		public void SpawnPlayerInRandomLocation(long idPeer)
 		{
-			Player player = (Player)Server.Instance.GetTree().Root.GetNode("/root/Map/Player");
+            if (Server.Instance.freePositionIndexes.Count > 0)
+            {
+                int freePositionIndex = Convert.ToInt32(GD.Randi() % Server.Instance.freePositionIndexes.Count);
+                var spawnPosition = Server.Instance.GetSpawnPositions(Server.Instance.freePositionIndexes[freePositionIndex]);
+                Instance.SpawnPlayer<Ship1>(idPeer, spawnPosition.GlobalPosition);
+                Server.Instance.freePositionIndexes.Remove(Server.Instance.freePositionIndexes[freePositionIndex]);
+            }
+        }
+
+		public void SpawnPlayer<T>(long idPeer, Vector2 spawnPosition)
+		{
+			var player = (BaseSpaceShip)StorageService.Instance.Ships.Spawn<T>();
+			var map = Server.Instance.GetMap();
 			player.idPeer = idPeer;
-			listOfPlayers.Add(idPeer, player);
+			map.AddChild(player);
+			player.GlobalPosition = spawnPosition;
+			listOfPlayers[idPeer] = player;
+		}
+
+		public void AddPlayer(long idPeer)
+		{
+			listOfPlayers.Add(idPeer, null);
+			SpawnPlayerInRandomLocation(idPeer);
 		}
 
 		public void RemovePlayer(long idPeer)
@@ -41,9 +61,8 @@ namespace SpaceShipsServer.Server
 
 		public override void _Init()
 		{
-			Server.Instance._multiplayer.PeerConnected += CreatePlayer;
+			Server.Instance._multiplayer.PeerConnected += AddPlayer;
 			Server.Instance._multiplayer.PeerDisconnected += RemovePlayer;
-			GD.Print(StorageService.Instance.Ships.Get<Ship1>());
 		}
 	}
 }

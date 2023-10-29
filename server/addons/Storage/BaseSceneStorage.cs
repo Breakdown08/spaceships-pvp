@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public abstract class BaseSceneStorage
 {
 	private Dictionary<string, PackedScene> _storage = new Dictionary<string, PackedScene>();
-
+	public string generalPath = "";
 	public virtual void _Init() { }
 
 	public BaseSceneStorage()
@@ -13,7 +13,12 @@ public abstract class BaseSceneStorage
 		_Init();
 	}
 
-	public void Add<T>(string pathToScene)
+	public void Register<T>()
+	{
+		Add<T>(generalPath + typeof(T).FullName + "/" + typeof(T).FullName + ".tscn");
+    }
+
+	private void Add<T>(string pathToScene)
 	{
         _storage.Add(typeof(T).FullName, ResourceLoader.Load(pathToScene) as PackedScene);
 	}
@@ -21,6 +26,11 @@ public abstract class BaseSceneStorage
 	public PackedScene Get<T>()
 	{
 		return _storage[typeof(T).FullName];
+	}
+
+	public Node Spawn<T>()
+	{
+		return Get<T>().Instantiate();
 	}
 }
 
