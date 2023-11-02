@@ -34,7 +34,8 @@ namespace SpaceShipsServer.Server
                 int freePositionIndex = Convert.ToInt32(GD.Randi() % Server.Instance.freePositionIndexes.Count);
                 var spawnPosition = Server.Instance.GetSpawnPositions(Server.Instance.freePositionIndexes[freePositionIndex]);
                 Instance.SpawnPlayer<Ship1>(idPeer, spawnPosition.GlobalPosition);
-                Server.Instance.freePositionIndexes.Remove(Server.Instance.freePositionIndexes[freePositionIndex]);
+                //Server.Instance.freePositionIndexes.Remove(Server.Instance.freePositionIndexes[freePositionIndex]);
+                Server.Instance.Rpc(nameof(Server.Instance.SpawnPlayer), idPeer, typeof(Ship1).FullName);
             }
         }
 
@@ -57,7 +58,8 @@ namespace SpaceShipsServer.Server
 		public void RemovePlayer(long idPeer)
 		{
 			listOfPlayers.Remove(idPeer);
-		}
+            Server.Instance.Rpc(nameof(Server.Instance.RemovePlayer), idPeer, typeof(Ship1).FullName);
+        }
 
 		public override void _Init()
 		{

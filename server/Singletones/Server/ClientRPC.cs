@@ -10,5 +10,10 @@ namespace SpaceShipsServer.Server
     {
         [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
         public void UpdatePlayerTransform() { }
+
+        [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+        public void SpawnPlayer() { }
+        [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+        public void RemovePlayer() { }
     }
 }
