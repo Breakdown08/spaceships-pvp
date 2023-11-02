@@ -1,58 +1,82 @@
 [gd_scene load_steps=2 format=3 uid="uid://b670n2jkrvq2q"]
 
-[ext_resource type="PackedScene" uid="uid://dqnpo6qfph10e" path="res://addons/CustomPolygon/static_body_polygon.tscn" id="1_i1x2k"]
+[sub_resource type="BoxMesh" id="BoxMesh_mxgo1"]
 
 [node name="Map" type="Node2D"]
 
-[node name="Border" parent="." instance=ExtResource("1_i1x2k")]
-polygon = PackedVector2Array(62, 32, 59, 263, 57, 611, 1104, 614, 1103, 47, 1037, 44, 1037, 552, 121, 563, 115, 64, 1001, 65, 996, 10)
+[node name="SessionBorder" type="Node2D" parent="."]
+
+[node name="BorderTop" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(500, -250)
+scale = Vector2(1000, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderBottom" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(500, 250)
+scale = Vector2(1000, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderLeft" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(25, 0)
+rotation = 1.5708
+scale = Vector2(450, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderRight" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(975, 0)
+rotation = 1.5708
+scale = Vector2(450, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="Camera2D" type="Camera2D" parent="SessionBorder"]
+position = Vector2(500, 0)
 
 [node name="SpawnPoints" type="Node" parent="."]
 
 [node name="SpawnPosition1" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(185, 118)
+position = Vector2(126, -177)
 
 [node name="SpawnPosition2" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(188, 216)
+position = Vector2(129, -79)
 
 [node name="SpawnPosition3" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(191, 315)
+position = Vector2(132, 20)
 
 [node name="SpawnPosition4" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(190, 421)
+position = Vector2(131, 126)
 
 [node name="SpawnPosition5" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(322, 470)
+position = Vector2(263, 175)
 
 [node name="SpawnPosition6" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(486, 470)
+position = Vector2(427, 175)
 
 [node name="SpawnPosition7" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(636, 469)
+position = Vector2(577, 174)
 
 [node name="SpawnPosition8" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(786, 463)
+position = Vector2(727, 168)
 
 [node name="SpawnPosition9" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(922, 411)
+position = Vector2(863, 116)
 
 [node name="SpawnPosition10" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(923, 303)
+position = Vector2(864, 8)
 
 [node name="SpawnPosition11" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(921, 195)
+position = Vector2(862, -100)
 
 [node name="SpawnPosition12" type="Marker2D" parent="SpawnPoints"]
 visible = false
-position = Vector2(915, 115)
+position = Vector2(856, -180)

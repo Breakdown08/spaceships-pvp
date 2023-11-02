@@ -6,14 +6,14 @@ using System.Reflection;
 
 namespace SpaceShipsServer.Server
 {
-    public partial class Server : Node
-    {
-        [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
-        public void UpdatePlayerTransform() { }
+	public partial class Server : Node
+	{
+		//[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+		//public static void UpdatePlayerTransform() { }
 
-        [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-        public void SpawnPlayer() { }
-        [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-        public void RemovePlayer() { }
-    }
+		// [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, CallLocal = true)]
+		// public static void SpawnPlayer() { }
+		// [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, CallLocal = true)]
+		// public static void RemovePlayer() { }
+	}
 }

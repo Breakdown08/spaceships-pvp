@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://57u4dwunxr5y"]
+
+[ext_resource type="PackedScene" uid="uid://uwyp2r0e7sp7" path="res://addons/Entities/SpaceShips/BaseSpaceShip/BaseSpaceShip.tscn" id="1_ndskq"]
+
+[node name="Ship1" instance=ExtResource("1_ndskq")]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://uwyp2r0e7sp7"]
 
-[ext_resource type="Script" path="res://addons/SpaceShips/BaseSpaceShip/BaseSpaceShip.cs" id="1_kfdwv"]
-[ext_resource type="Texture2D" uid="uid://ci4e3y6vwsu1y" path="res://icon.svg" id="2_i4rtb"]
+[ext_resource type="Script" path="res://addons/Entities/SpaceShips/BaseSpaceShip/BaseSpaceShip.cs" id="1_l7uly"]
+[ext_resource type="Texture2D" uid="uid://ci4e3y6vwsu1y" path="res://icon.svg" id="2_drkoq"]
 
 [sub_resource type="RectangleShape2D" id="2"]
 
@@ -10,7 +10,7 @@ size = Vector2(7.741, 2.624)
 
 [node name="BaseSpaceShip" type="RigidBody2D"]
 gravity_scale = 0.0
-script = ExtResource("1_kfdwv")
+script = ExtResource("1_l7uly")
 
 [node name="Head" type="CollisionShape2D" parent="."]
 position = Vector2(0, -30)
@@ -24,4 +24,4 @@ shape = SubResource("1")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -15.705)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_i4rtb")
+texture = ExtResource("2_drkoq")

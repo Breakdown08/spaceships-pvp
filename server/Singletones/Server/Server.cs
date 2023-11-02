@@ -26,6 +26,7 @@ namespace SpaceShipsServer.Server
 			WebSocketMultiplayerPeer peer = new WebSocketMultiplayerPeer();
 			peer.CreateServer(PORT);
 			_multiplayer.MultiplayerPeer = peer;
+			_multiplayer.Poll();
 			GetTree().SetMultiplayer(_multiplayer);
 			GD.Print("Server listening on ", PORT);
 		}
@@ -34,8 +35,8 @@ namespace SpaceShipsServer.Server
 		{
 			Instance = this;
 			Create();
-			CollectServices();
-			InitStorage();
+			//CollectServices();
+			//InitStorage();
 		}
 
 		public override void _PhysicsProcess(double delta)
