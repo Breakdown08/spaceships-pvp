@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://b670n2jkrvq2q"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mxgo1"]
+
+[node name="Map" type="Node2D"]
+
+[node name="SessionBorder" type="Node2D" parent="."]
+
+[node name="BorderTop" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(500, -250)
+scale = Vector2(1000, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderBottom" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(500, 250)
+scale = Vector2(1000, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderLeft" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(25, 0)
+rotation = 1.5708
+scale = Vector2(450, 50)
+mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="BorderRight" type="MeshInstance2D" parent="SessionBorder"]
+position = Vector2(975, 0)
+rotation = 1.5708
+scale = Vector2(450, 50)
+mesh = SubResource("BoxMesh_mxgo1")
