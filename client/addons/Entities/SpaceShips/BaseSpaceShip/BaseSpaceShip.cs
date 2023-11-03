@@ -1,8 +1,7 @@
 using Godot;
 using System;
-using SpaceShipsClient.Ship;
-using SpaceShipsClient.Server;
-using SpaceShipsClient.singletones.server;
+using SpaceShipsServer.Server;
+using SpaceShipsServer.singletones.server;
 
 
 
@@ -22,29 +21,35 @@ public partial class BaseSpaceShip : CharacterBody2D
 		HandlePlayerActionMovement();
 	}
 
+	Vector2 Lerp(Vector2 firstVector, Vector2 secondVector, float by)
+	{
+		float retX = Mathf.Lerp(firstVector[0], secondVector[0], by);
+		float retY = Mathf.Lerp(firstVector[1], secondVector[1], by);
+		return new Vector2(retX, retY);
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
-		base._PhysicsProcess(delta);
-		
+		Position = Lerp(Position, positionOnServer, (float)delta * 15);
 	}
 
 	public void HandlePlayerActionMovement()
 	{
 		if (Input.IsActionPressed("ui_up"))
 		{
-			Server.Instance.RPC(Server.SetPlayerShipEngineThrust, (int)EngineThrustEnum.DIRECT);
+			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.DIRECT);
 		}
 		if (Input.IsActionPressed("ui_down"))
 		{
-			Server.Instance.RPC(Server.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERCE);
+			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERCE);
 		}
 		if (Input.IsActionPressed("ui_left"))
 		{
-			Server.Instance.RPC(Server.SetPlayerShipYaw, (int)YawEnum.LEFT);
+			Server.Instance.RPC(Server.Instance.SetPlayerShipYaw, (int)YawEnum.LEFT);
 		}
 		if (Input.IsActionPressed("ui_right"))
 		{
-			Server.Instance.RPC(Server.SetPlayerShipYaw, (int)YawEnum.RIGHT);
+			Server.Instance.RPC(Server.Instance.SetPlayerShipYaw, (int)YawEnum.RIGHT);
 		}
 	}
 }

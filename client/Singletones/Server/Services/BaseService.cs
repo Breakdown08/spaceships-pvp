@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace SpaceShipsClient.Server
+namespace SpaceShipsServer.Server
 {
 	public abstract class BaseService<T> where T: BaseService<T>
 	{

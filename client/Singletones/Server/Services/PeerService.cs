@@ -3,7 +3,7 @@ using System;
 using System.Runtime.CompilerServices;
 
 
-namespace SpaceShipsClient.Server
+namespace SpaceShipsServer.Server
 {
 	public class PeerService : BaseService<PeerService>
 	{
@@ -24,9 +24,9 @@ namespace SpaceShipsClient.Server
 
 		public override void _Init()
 		{
-			Server.Instance._multiplayer.PeerConnected += OnPeerConnected;
-			Server.Instance._multiplayer.PeerDisconnected += OnPeerDisconnected;
-			Server.Instance._multiplayer.PeerPacket += OnPacketReceived;
+			//Server.Instance._multiplayer.PeerConnected += OnPeerConnected;
+			//Server.Instance._multiplayer.PeerDisconnected += OnPeerDisconnected;
+			//Server.Instance._multiplayer.PeerPacket += OnPacketReceived;
 		}
 	}
 }

@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Reflection;
 
-namespace SpaceShipsClient.singletones.server
+namespace SpaceShipsServer.singletones.server
 {
 	public static class Extentions
 	{

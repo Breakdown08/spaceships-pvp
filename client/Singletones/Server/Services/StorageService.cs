@@ -1,11 +1,10 @@
 using Godot;
 using Godot.Collections;
-using SpaceShipsClient.Ship;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SpaceShipsClient.Server
+namespace SpaceShipsServer.Server
 {
 	public class StorageService : BaseService<StorageService>
 	{

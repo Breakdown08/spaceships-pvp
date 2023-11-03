@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Sockets;
 
-namespace SpaceShipsClient.Server
+namespace SpaceShipsServer.Server
 {
 	public partial class Server : Node
 	{
@@ -11,13 +11,13 @@ namespace SpaceShipsClient.Server
 		public double Delta { get; private set; }
 		public const int PORT = 5005;
 		public const string ADDRESS = "127.0.0.1";
-		WebSocketMultiplayerPeer peer;
-		public SceneMultiplayer _multiplayer = new SceneMultiplayer();
+		WebSocketMultiplayerPeer client = new WebSocketMultiplayerPeer();
 		public List<object> services = new List<object> { };
 
 		private void CollectServices()
 		{
 			AddChild(new EventBus());
+			services.Add(new PlayerService());
 			services.Add(new StorageService());
 		}
 
@@ -25,18 +25,17 @@ namespace SpaceShipsClient.Server
 		{
 			GD.Print("Connecting...");
 			string url = "ws://" + ADDRESS + ":" + PORT.ToString();
-			WebSocketMultiplayerPeer peer = new WebSocketMultiplayerPeer();
-			if (peer.CreateClient(url) != Error.Ok)
-			{
-				GD.Print("Connection error...");
-				return;
-			}
-			_multiplayer.MultiplayerPeer = peer;
-			GetTree().SetMultiplayer(_multiplayer);
+			client = new WebSocketMultiplayerPeer();
+			client.CreateClient(url);
+			Multiplayer.MultiplayerPeer = client;
 		}
 
 		public override void _Ready()
 		{
+			SetProcess(false);
+			Multiplayer.ConnectedToServer += OnConnectedToServer;
+			Multiplayer.ServerDisconnected += OnServerDisconnected;
+			Multiplayer.ConnectionFailed += OnFailedToConnect;
 			Instance = this;
 			InitConnection();
 			CollectServices();
@@ -49,10 +48,25 @@ namespace SpaceShipsClient.Server
 
 		public override void _Process(double delta)
 		{
-			if (Input.IsActionJustPressed("ui_accept"))
-			{
-				
-			}
+			Multiplayer.Poll();
+		}
+
+		public void OnConnectedToServer()
+		{
+			SetProcess(true);
+			GD.Print("YES");
+		}
+
+		public void OnServerDisconnected()
+		{
+			SetProcess(false);
+			GD.Print("disc");
+		}
+
+		public void OnFailedToConnect()
+		{
+			SetProcess(false);
+			GD.Print("fail");
 		}
 	}
 }
