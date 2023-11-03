@@ -8,13 +8,13 @@ using System.Reflection;
 [Tool]
 public partial class BaseAbilityNode : EditorPlugin
 {
-	public const string ICON_TEXTURE_PATH = "res://addons/Abilities/BaseAbility/ability.png";
+	public const string ICON_TEXTURE_PATH = "res://addons/Entities/Abilities/BaseAbility/ability.png";
 	private List<string> _registeredAbilities = new List<string>();
 
 	public void AddAbilityNode(string className, string iconTexturePath = ICON_TEXTURE_PATH)
 	{
 		var texture = GD.Load<Texture2D>(iconTexturePath);
-		var script = GD.Load<Script>($"res://addons/Abilities/{className}/{className}.cs");
+		var script = GD.Load<Script>($"res://addons/Entities/Abilities/{className}/{className}.cs");
 		AddCustomType(className, nameof(Node), script, texture);
 	}
 

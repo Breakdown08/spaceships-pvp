@@ -6,9 +6,9 @@ using SpaceShipsServer.Server;
 public partial class MovableAbility : BaseAbility
 {
 	[Export]
-	double engineSpeed = 200;
+	double engineSpeed = 5000;
 	[Export]
-	double rotationSpeed = 700;
+	double rotationSpeed = 50;
 
 	public override void _Ready()
 	{

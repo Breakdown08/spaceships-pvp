@@ -11,9 +11,7 @@ public abstract partial class SpaceBody : RigidBody2D
 	{
 		if (idPeer != 0)
 		{
-			//Server.Instance.Rpc(nameof(Server.Instance.UpdatePlayerTransform),
-			//	idPeer, Position, RotationDegrees);
-			Server.Instance.RPC(Server.UpdatePlayerTransform, idPeer, Position, RotationDegrees);
+			Server.Instance.RPC(Server.Instance.UpdatePlayerTransform, idPeer, Position, RotationDegrees);
 			//GD.Print(LinearVelocity);
 		}
 	}

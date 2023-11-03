@@ -24,9 +24,9 @@ namespace SpaceShipsServer.Server
 
 		public override void _Init()
 		{
-			Server.Instance._multiplayer.PeerConnected += OnPeerConnected;
-			Server.Instance._multiplayer.PeerDisconnected += OnPeerDisconnected;
-			Server.Instance._multiplayer.PeerPacket += OnPacketReceived;
+			Server.Instance.Multiplayer.PeerConnected += OnPeerConnected;
+			Server.Instance.Multiplayer.PeerDisconnected += OnPeerDisconnected;
+			//Server.Instance.Multiplayer.PeerPacket += OnPacketReceived;
 		}
 	}
 }

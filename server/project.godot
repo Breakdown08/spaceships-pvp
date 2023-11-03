@@ -25,7 +25,7 @@ project/assembly_name="SpaceShipsServer"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/Entities/Abilities/BaseAbility/plugin.cfg")
 
 [rendering]
 

@@ -9,8 +9,7 @@ namespace SpaceShipsServer.Server
 		public static Server Instance { get; private set; }
 		public double Delta { get; private set; }
 		public const int PORT = 5005;
-		WebSocketMultiplayerPeer peer;
-		public SceneMultiplayer _multiplayer = new SceneMultiplayer();
+		WebSocketMultiplayerPeer host;
 		public List<object> services = new List<object> { };
 
 		private void CollectServices()
@@ -23,11 +22,10 @@ namespace SpaceShipsServer.Server
 
 		private void Create()
 		{
-			WebSocketMultiplayerPeer peer = new WebSocketMultiplayerPeer();
-			peer.CreateServer(PORT);
-			_multiplayer.MultiplayerPeer = peer;
-			_multiplayer.Poll();
-			GetTree().SetMultiplayer(_multiplayer);
+			host = new WebSocketMultiplayerPeer();
+			host.CreateServer(PORT);
+			Multiplayer.MultiplayerPeer = host;
+			Multiplayer.Poll();
 			GD.Print("Server listening on ", PORT);
 		}
 
@@ -35,8 +33,8 @@ namespace SpaceShipsServer.Server
 		{
 			Instance = this;
 			Create();
-			//CollectServices();
-			//InitStorage();
+			CollectServices();
+			InitStorage();
 		}
 
 		public override void _PhysicsProcess(double delta)
@@ -48,7 +46,12 @@ namespace SpaceShipsServer.Server
 		{
 			if (Input.IsActionJustPressed("ui_accept"))
 			{
-				
+				foreach (var key in PlayerService.Instance.listOfPlayers.Keys)
+				{
+					Instance.Rpc(nameof(Instance.UpdatePlayerTransform), key, new Vector2(2, 4));
+					GD.Print("chek",key,PlayerService.Instance.listOfPlayers[key].idPeer);
+					//Instance.Rpc(nameof(Instance.SpawnPlayer), key, new Vector2(2, 4));
+				}
 			}
 		}
 	}

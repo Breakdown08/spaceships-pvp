@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://b670n2jkrvq2q"]
+[gd_scene load_steps=3 format=3 uid="uid://b670n2jkrvq2q"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mxgo1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kovj8"]
+size = Vector2(10, 20)
 
 [node name="Map" type="Node2D"]
 
@@ -30,6 +33,30 @@ mesh = SubResource("BoxMesh_mxgo1")
 
 [node name="Camera2D" type="Camera2D" parent="SessionBorder"]
 position = Vector2(500, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SessionBorder"]
+
+[node name="CollisionBorderTop" type="CollisionShape2D" parent="SessionBorder/StaticBody2D"]
+position = Vector2(500, -250)
+scale = Vector2(100, 2.5)
+shape = SubResource("RectangleShape2D_kovj8")
+
+[node name="CollisionBorderBottom" type="CollisionShape2D" parent="SessionBorder/StaticBody2D"]
+position = Vector2(500, 250)
+scale = Vector2(100, 2.5)
+shape = SubResource("RectangleShape2D_kovj8")
+
+[node name="CollisionBorderLeft" type="CollisionShape2D" parent="SessionBorder/StaticBody2D"]
+position = Vector2(25, 0)
+rotation = 1.5708
+scale = Vector2(45, 2.5)
+shape = SubResource("RectangleShape2D_kovj8")
+
+[node name="CollisionBorderRight" type="CollisionShape2D" parent="SessionBorder/StaticBody2D"]
+position = Vector2(975, 0)
+rotation = 1.5708
+scale = Vector2(45, 2.5)
+shape = SubResource("RectangleShape2D_kovj8")
 
 [node name="SpawnPoints" type="Node" parent="."]
 

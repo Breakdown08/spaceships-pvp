@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://uwyp2r0e7sp7"]
+[gd_scene load_steps=6 format=3 uid="uid://uwyp2r0e7sp7"]
 
 [ext_resource type="Script" path="res://addons/Entities/SpaceShips/BaseSpaceShip/BaseSpaceShip.cs" id="1_l7uly"]
 [ext_resource type="Texture2D" uid="uid://ci4e3y6vwsu1y" path="res://icon.svg" id="2_drkoq"]
+[ext_resource type="Script" path="res://addons/Entities/Abilities/MovableAbility/MovableAbility.cs" id="3_dsi7d"]
 
 [sub_resource type="RectangleShape2D" id="2"]
 
@@ -25,3 +26,8 @@ shape = SubResource("1")
 position = Vector2(0, -15.705)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_drkoq")
+
+[node name="MovableAbility" type="Node" parent="." node_paths=PackedStringArray("Body")]
+script = ExtResource("3_dsi7d")
+Body = NodePath("..")
+IsActive = true

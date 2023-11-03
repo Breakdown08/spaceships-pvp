@@ -16,11 +16,11 @@ public abstract class BaseSceneStorage
 	public void Register<T>()
 	{
 		Add<T>(generalPath + typeof(T).FullName + "/" + typeof(T).FullName + ".tscn");
-    }
+	}
 
 	private void Add<T>(string pathToScene)
 	{
-        _storage.Add(typeof(T).FullName, ResourceLoader.Load(pathToScene) as PackedScene);
+		_storage.Add(typeof(T).FullName, ResourceLoader.Load(pathToScene) as PackedScene);
 	}
 
 	public PackedScene Get<T>()
