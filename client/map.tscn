@@ -1,6 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://b670n2jkrvq2q"]
+[gd_scene load_steps=6 format=3 uid="uid://b670n2jkrvq2q"]
+
+[ext_resource type="Script" path="res://addons/Entities/Star/StarViewport.cs" id="1_hx5rh"]
+[ext_resource type="PackedScene" uid="uid://f303lbvlfach" path="res://addons/Entities/Star/StarCore.tscn" id="2_6w47s"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mxgo1"]
+
+[sub_resource type="Environment" id="Environment_an0k7"]
+background_mode = 1
+background_color = Color(0.94902, 0.552941, 0.407843, 1)
+ambient_light_color = Color(0.666667, 0.803922, 0.4, 1)
+reflected_light_source = 2
+
+[sub_resource type="World3D" id="World3D_8tu0t"]
+environment = SubResource("Environment_an0k7")
 
 [node name="Map" type="Node2D"]
 
@@ -27,3 +39,14 @@ position = Vector2(975, 0)
 rotation = 1.5708
 scale = Vector2(450, 50)
 mesh = SubResource("BoxMesh_mxgo1")
+
+[node name="Screen" type="Sprite2D" parent="."]
+position = Vector2(550, 311)
+
+[node name="StarViewport" type="SubViewport" parent="."]
+world_3d = SubResource("World3D_8tu0t")
+transparent_bg = true
+size_2d_override_stretch = true
+script = ExtResource("1_hx5rh")
+
+[node name="StarCore" parent="StarViewport" instance=ExtResource("2_6w47s")]
