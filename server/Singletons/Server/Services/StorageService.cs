@@ -1,8 +1,6 @@
 using Godot;
 using Godot.Collections;
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SpaceShipsPvP.Storage;
 
 namespace SpaceShipsPvP.Network;
@@ -10,49 +8,58 @@ namespace SpaceShipsPvP.Network;
 public class StorageService : BaseService<StorageService>
 {
 	public ShipStorage Ships { get; private set; } = new ShipStorage();
+	public ProjectileStorage Projectiles { get; private set; } = new ProjectileStorage();
 }
 
 public partial class Server : Node
 {
+	private readonly List<int> freeSpawnIndexes = new List<int>();
+
 	private void InitStorage()
 	{
-		ResetFreePositionIndexes();
+		freeSpawnIndexes.Clear();
+		for (int i = 0; i < GetSpawnPositions().Count; i++)
+		{
+			freeSpawnIndexes.Add(i);
+		}
 	}
 
 	public Node GetMap()
 	{
-		return Instance.GetTree().Root.GetNode("/root/Map");
+		return GetTree().Root.GetNode("/root/Map");
 	}
 
 	public Array<Node> GetSpawnPositions()
-	{ 
-		return Instance.GetTree().Root.GetNode("/root/Map/SpawnPoints").GetChildren();
+	{
+		return GetTree().Root.GetNode("/root/Map/SpawnPoints").GetChildren();
 	}
 
-	public Marker2D GetSpawnPositions(int index)
+	public Vector2 GetSpawnPosition(int index)
 	{
-		return (Marker2D)GetSpawnPositions()[index];
+		return ((Marker2D)GetSpawnPositions()[index]).GlobalPosition;
 	}
 
-	public List<int> freePositionIndexes = new List<int>();
-	
-	private void ResetFreePositionIndexes()
+	/// <summary>
+	/// Takes a random free spawn point, so two ships never spawn on top of each other.
+	/// </summary>
+	public bool TryReserveSpawnPosition(out int index)
 	{
-		freePositionIndexes.Clear();
-		for (int i = 0; i < GetSpawnPositions().Count; i++)
+		index = -1;
+		if (freeSpawnIndexes.Count == 0)
 		{
-			freePositionIndexes.Add(i);
+			return false;
 		}
+		int slot = (int)(GD.Randi() % (uint)freeSpawnIndexes.Count);
+		index = freeSpawnIndexes[slot];
+		freeSpawnIndexes.RemoveAt(slot);
+		return true;
 	}
 
-	public Vector2 GetRandomSpawnPosition()
+	public void ReleaseSpawnPosition(int index)
 	{
-		if (Instance.freePositionIndexes.Count > 0)
+		if (!freeSpawnIndexes.Contains(index))
 		{
-			int freePositionIndex = Convert.ToInt32(GD.Randi() % Server.Instance.freePositionIndexes.Count);
-			var spawnPosition = Server.Instance.GetSpawnPositions(Server.Instance.freePositionIndexes[freePositionIndex]);
-			return spawnPosition.GlobalPosition;
+			freeSpawnIndexes.Add(index);
 		}
-		return Vector2.Zero;
 	}
 }

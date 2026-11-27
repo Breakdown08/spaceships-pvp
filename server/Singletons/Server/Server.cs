@@ -1,17 +1,22 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 using SpaceShipsPvP.Core;
 
 namespace SpaceShipsPvP.Network;
 
+/// <summary>
+/// Authoritative game server, autoloaded as /root/Server.
+/// It owns the physics simulation; clients only send input and render state.
+/// RPC methods are split into partial parts placed next to the service they serve,
+/// and the client declares the same set of RPC names on its own Server node.
+/// </summary>
 public partial class Server : Node
 {
 	public static Server Instance { get; private set; }
 	public double Delta { get; private set; }
 	public const int PORT = 5005;
-	WebSocketMultiplayerPeer host;
-	public List<object> services = new List<object> { };
+	private WebSocketMultiplayerPeer host;
+	public List<object> services = new List<object>();
 
 	private void CollectServices()
 	{
@@ -19,14 +24,20 @@ public partial class Server : Node
 		services.Add(new StorageService());
 		services.Add(new PeerService());
 		services.Add(new PlayerService());
+		services.Add(new CombatService());
 	}
 
 	private void Create()
 	{
 		host = new WebSocketMultiplayerPeer();
-		host.CreateServer(PORT);
+		Error error = host.CreateServer(PORT);
+		if (error != Error.Ok)
+		{
+			GD.PushError($"Cannot listen on port {PORT}: {error}");
+			GetTree().Quit(1);
+			return;
+		}
 		Multiplayer.MultiplayerPeer = host;
-		Multiplayer.Poll();
 		GD.Print("Server listening on ", PORT);
 	}
 
@@ -41,18 +52,5 @@ public partial class Server : Node
 	public override void _PhysicsProcess(double delta)
 	{
 		Delta = delta;
-	}
-
-	public override void _Process(double delta)
-	{
-		if (Input.IsActionJustPressed("ui_accept"))
-		{
-			foreach (var key in PlayerService.Instance.listOfPlayers.Keys)
-			{
-				Instance.Rpc(nameof(Instance.UpdatePlayerTransform), key, new Vector2(2, 4));
-				GD.Print("chek",key,PlayerService.Instance.listOfPlayers[key].idPeer);
-				//Instance.Rpc(nameof(Instance.SpawnPlayer), key, new Vector2(2, 4));
-			}
-		}
 	}
 }

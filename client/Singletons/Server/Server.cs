@@ -1,31 +1,40 @@
 using Godot;
-using System;
 using System.Collections.Generic;
-using System.Net.Sockets;
+using System.Linq;
 using SpaceShipsPvP.Core;
 
 namespace SpaceShipsPvP.Network;
 
+/// <summary>
+/// Client side of the connection, autoloaded as /root/Server.
+/// Declares the same RPC names as the server; the server is the authority for all game state.
+/// Command line (after "--"): --address=HOST to connect elsewhere, --bot to let the ship fly itself.
+/// </summary>
 public partial class Server : Node
 {
 	public static Server Instance { get; private set; }
 	public double Delta { get; private set; }
 	public const int PORT = 5005;
-	public const string ADDRESS = "127.0.0.1";
-	WebSocketMultiplayerPeer client = new WebSocketMultiplayerPeer();
-	public List<object> services = new List<object> { };
+	public const string DEFAULT_ADDRESS = "127.0.0.1";
+	public bool IsBot { get; private set; }
+	private WebSocketMultiplayerPeer client;
+	public List<object> services = new List<object>();
 
 	private void CollectServices()
 	{
 		AddChild(new EventBus());
-		services.Add(new PlayerService());
 		services.Add(new StorageService());
+		services.Add(new PlayerService());
+		services.Add(new CombatService());
 	}
 
 	private void InitConnection()
 	{
-		GD.Print("Connecting...");
-		string url = "ws://" + ADDRESS + ":" + PORT.ToString();
+		string[] args = OS.GetCmdlineUserArgs();
+		IsBot = args.Contains("--bot");
+		string address = args.FirstOrDefault(a => a.StartsWith("--address="))?.Split('=', 2)[1] ?? DEFAULT_ADDRESS;
+		string url = $"ws://{address}:{PORT}";
+		GD.Print("Connecting to ", url);
 		client = new WebSocketMultiplayerPeer();
 		client.CreateClient(url);
 		Multiplayer.MultiplayerPeer = client;
@@ -33,7 +42,6 @@ public partial class Server : Node
 
 	public override void _Ready()
 	{
-		SetProcess(false);
 		Multiplayer.ConnectedToServer += OnConnectedToServer;
 		Multiplayer.ServerDisconnected += OnServerDisconnected;
 		Multiplayer.ConnectionFailed += OnFailedToConnect;
@@ -47,26 +55,18 @@ public partial class Server : Node
 		Delta = delta;
 	}
 
-	public override void _Process(double delta)
-	{
-		Multiplayer.Poll();
-	}
-
 	public void OnConnectedToServer()
 	{
-		SetProcess(true);
-		GD.Print("YES");
+		GD.Print($"Connected as peer {Multiplayer.GetUniqueId()}{(IsBot ? " (bot)" : "")}");
 	}
 
 	public void OnServerDisconnected()
 	{
-		SetProcess(false);
-		GD.Print("disc");
+		GD.Print("Disconnected from server");
 	}
 
 	public void OnFailedToConnect()
 	{
-		SetProcess(false);
-		GD.Print("fail");
+		GD.PushError("Cannot connect to server");
 	}
 }

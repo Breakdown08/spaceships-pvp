@@ -1,54 +1,116 @@
 using Godot;
-using System;
 using SpaceShipsPvP.Network;
 
 namespace SpaceShipsPvP.Ships;
 
+/// <summary>
+/// Client view of a ship. Its transform comes from the server and is smoothed;
+/// only the local player's ship sends input and owns the camera.
+/// </summary>
 [GlobalClass]
 public partial class BaseSpaceShip : CharacterBody2D
 {
+	[Export]
+	public float InterpolationSpeed { get; set; } = 15f;
+	[Export]
+	public int MaxHealth { get; set; } = 100;
+
 	public long idPeer;
-	Vector2 positionOnServer;
+	public bool IsLocal { get; private set; }
+	public int Health { get; private set; }
+	private Vector2 positionOnServer;
+	private Camera2D camera;
+	private ProgressBar healthBar;
+	private readonly BotPilot bot = new BotPilot();
+
+	/// <summary>
+	/// Called before the ship enters the tree.
+	/// </summary>
+	public void Init(long idPeer, bool isLocal)
+	{
+		this.idPeer = idPeer;
+		IsLocal = isLocal;
+	}
+
+	public override void _Ready()
+	{
+		Health = MaxHealth;
+		camera = GetNode<Camera2D>("Camera2D");
+		camera.Enabled = IsLocal;
+		if (IsLocal)
+		{
+			camera.MakeCurrent();
+		}
+		healthBar = GetNode<ProgressBar>("HealthBar");
+		healthBar.TopLevel = true;
+		healthBar.MaxValue = MaxHealth;
+		healthBar.Value = Health;
+	}
+
 	public void UpdateTransform(Vector2 position, float rotationDegrees)
 	{
 		positionOnServer = position;
 		RotationDegrees = rotationDegrees;
 	}
 
-	public override void _Process(double delta)
+	/// <summary>
+	/// Jumps to the position without smoothing: spawn and respawn.
+	/// </summary>
+	public void Snap(Vector2 position)
 	{
-		HandlePlayerActionMovement();
+		positionOnServer = position;
+		GlobalPosition = position;
 	}
 
-	Vector2 Lerp(Vector2 firstVector, Vector2 secondVector, float by)
+	public void SetHealth(int health)
 	{
-		float retX = Mathf.Lerp(firstVector[0], secondVector[0], by);
-		float retY = Mathf.Lerp(firstVector[1], secondVector[1], by);
-		return new Vector2(retX, retY);
+		Health = health;
+		healthBar.Value = health;
+	}
+
+	public override void _Process(double delta)
+	{
+		healthBar.GlobalPosition = GlobalPosition + new Vector2(-healthBar.Size.X / 2, -48);
+		if (!IsLocal)
+		{
+			return;
+		}
+		if (Server.Instance.IsBot)
+		{
+			bot.Fly(this, delta);
+		}
+		else
+		{
+			HandlePlayerInput();
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Position = Lerp(Position, positionOnServer, (float)delta * 15);
+		Position = Position.Lerp(positionOnServer, (float)delta * InterpolationSpeed);
 	}
 
-	public void HandlePlayerActionMovement()
+	public void HandlePlayerInput()
 	{
 		if (Input.IsActionPressed("ui_up"))
 		{
-			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.DIRECT);
+			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.DIRECT);
 		}
 		if (Input.IsActionPressed("ui_down"))
 		{
-			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERSE);
+			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERSE);
 		}
 		if (Input.IsActionPressed("ui_left"))
 		{
-			Server.Instance.RPC(Server.Instance.SetPlayerShipYaw, (int)YawEnum.LEFT);
+			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)YawEnum.LEFT);
 		}
 		if (Input.IsActionPressed("ui_right"))
 		{
-			Server.Instance.RPC(Server.Instance.SetPlayerShipYaw, (int)YawEnum.RIGHT);
+			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)YawEnum.RIGHT);
+		}
+		if (Input.IsActionJustPressed("ui_accept"))
+		{
+			CombatService.Instance.RequestFire();
 		}
 	}
 }

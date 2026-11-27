@@ -1,7 +1,5 @@
 using Godot;
-using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SpaceShipsPvP.Ships;
 
 namespace SpaceShipsPvP.Network;
@@ -15,38 +13,61 @@ public partial class Server : Node
 	public void SetPlayerShipEngineThrust(int state) { }
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
-	public void UpdatePlayerTransform(long idPeer, Vector2 position, float rotationDegrees) 
+	public void UpdatePlayerTransform(long idPeer, Vector2 position, float rotationDegrees)
 	{
-		PlayerService.Instance.listOfPlayers[idPeer].UpdateTransform(position, rotationDegrees);
+		if (PlayerService.Instance.TryGetShip(idPeer, out BaseSpaceShip ship))
+		{
+			ship.UpdateTransform(position, rotationDegrees);
+		}
 	}
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, CallLocal = true)]
-	public void SpawnPlayer(long idPeer, Vector2 spawnPosition) 
+	public void SpawnPlayer(long idPeer, Vector2 spawnPosition)
 	{
-		GD.Print("SPAWN");
-		BaseSpaceShip player = (BaseSpaceShip)StorageService.Instance.Ships.Spawn<Ship1>();
-		var map = Instance.GetMap();
-		player.idPeer = idPeer;
-		map.AddChild(player);
-		player.GlobalPosition = spawnPosition;
-		PlayerService.Instance.listOfPlayers.Add(idPeer, player);
+		PlayerService.Instance.SpawnPlayer<Ship1>(idPeer, spawnPosition);
 	}
 
-	//[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, CallLocal = true)]
-	//public static void RemovePlayer(long idPeer) 
-	//{
-	//	PlayerService.Instance.listOfPlayers[idPeer].Free();
-	//	PlayerService.Instance.listOfPlayers.Remove(idPeer);
-	//}
+	[Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, CallLocal = true)]
+	public void RemovePlayer(long idPeer)
+	{
+		PlayerService.Instance.RemovePlayer(idPeer);
+	}
 }
 
+/// <summary>
+/// Ships seen by this client, by peer id; the local one takes input and the camera.
+/// </summary>
 public class PlayerService : BaseService<PlayerService>
 {
-	public Dictionary<long, BaseSpaceShip> listOfPlayers = new Dictionary<long, BaseSpaceShip>();
+	public Dictionary<long, BaseSpaceShip> ships = new Dictionary<long, BaseSpaceShip>();
 
-	public override void _Init()
+	public bool TryGetShip(long idPeer, out BaseSpaceShip ship)
 	{
-		//Server.Instance.Multiplayer.PeerConnected += OnPeerConnected;
-		//Server.Instance.Multiplayer.PeerDisconnected += OnPeerDisconnected;
+		return ships.TryGetValue(idPeer, out ship) && GodotObject.IsInstanceValid(ship);
+	}
+
+	public void SpawnPlayer<T>(long idPeer, Vector2 spawnPosition)
+	{
+		if (TryGetShip(idPeer, out BaseSpaceShip existing))
+		{
+			existing.Snap(spawnPosition);
+			return;
+		}
+		bool isLocal = idPeer == Server.Instance.Multiplayer.GetUniqueId();
+		BaseSpaceShip ship = (BaseSpaceShip)StorageService.Instance.Ships.Spawn<T>();
+		ship.Init(idPeer, isLocal);
+		Server.Instance.GetMap().AddChild(ship);
+		ship.Snap(spawnPosition);
+		ships[idPeer] = ship;
+		GD.Print($"Spawned ship of peer {idPeer}{(isLocal ? " (you)" : "")}");
+	}
+
+	public void RemovePlayer(long idPeer)
+	{
+		if (ships.Remove(idPeer, out BaseSpaceShip ship))
+		{
+			ship.QueueFree();
+			GD.Print($"Removed ship of peer {idPeer}");
+		}
 	}
 }

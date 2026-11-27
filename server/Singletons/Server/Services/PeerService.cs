@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using System.Runtime.CompilerServices;
 
 namespace SpaceShipsPvP.Network;
 
@@ -16,15 +14,9 @@ public class PeerService : BaseService<PeerService>
 		GD.Print("Peer disconnected: ", id);
 	}
 
-	private void OnPacketReceived(long id, byte[] packet)
-	{
-
-	}
-
 	public override void _Init()
 	{
 		Server.Instance.Multiplayer.PeerConnected += OnPeerConnected;
 		Server.Instance.Multiplayer.PeerDisconnected += OnPeerDisconnected;
-		//Server.Instance.Multiplayer.PeerPacket += OnPacketReceived;
 	}
 }
