@@ -41,12 +41,15 @@ scale = Vector2(450, 50)
 mesh = SubResource("BoxMesh_mxgo1")
 
 [node name="Screen" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(550, 311)
 
 [node name="StarViewport" type="SubViewport" parent="."]
+process_mode = 4
 world_3d = SubResource("World3D_8tu0t")
 transparent_bg = true
 size_2d_override_stretch = true
+render_target_update_mode = 0
 script = ExtResource("1_hx5rh")
 
 [node name="StarCore" parent="StarViewport" instance=ExtResource("2_6w47s")]
