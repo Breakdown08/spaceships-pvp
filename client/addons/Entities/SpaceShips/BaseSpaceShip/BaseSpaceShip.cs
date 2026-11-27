@@ -40,7 +40,7 @@ public partial class BaseSpaceShip : CharacterBody2D
 		}
 		if (Input.IsActionPressed("ui_down"))
 		{
-			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERCE);
+			Server.Instance.RPC(Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERSE);
 		}
 		if (Input.IsActionPressed("ui_left"))
 		{

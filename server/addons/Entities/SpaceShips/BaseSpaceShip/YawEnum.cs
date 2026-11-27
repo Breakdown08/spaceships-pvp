@@ -1,14 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace SpaceShipsPvP.Ships;
 
 public enum YawEnum
 {
 	LEFT = -1,
 	IDLE = 0,
-	RIGHT = 1,  
+	RIGHT = 1,
 }

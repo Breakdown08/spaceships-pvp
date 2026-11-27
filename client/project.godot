@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Server="*res://Singletones/Server/Server.cs"
+Server="*res://Singletons/Server/Server.cs"
 
 [dotnet]
 

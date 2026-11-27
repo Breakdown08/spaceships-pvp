@@ -1,11 +1,11 @@
-using Godot;
-using System;
-
 namespace SpaceShipsPvP.Ships;
 
+/// <summary>
+/// Sign of the engine force along the ship's local Y axis; forward is -Y.
+/// </summary>
 public enum EngineThrustEnum
 {
-    DIRECT = -1,
+	DIRECT = -1,
 	IDLE = 0,
-	REVERCE = 1,
+	REVERSE = 1,
 }
