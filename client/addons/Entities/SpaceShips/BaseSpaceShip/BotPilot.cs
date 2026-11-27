@@ -5,7 +5,7 @@ using SpaceShipsPvP.Network;
 namespace SpaceShipsPvP.Ships;
 
 /// <summary>
-/// Headless test pilot (--bot): turns to the nearest enemy and fires through the same RPCs as a player.
+/// Test pilot (--bot), called every physics tick: turns to the nearest enemy and fires through the same RPCs as a player.
 /// It only sends input; the server still simulates and judges every shot.
 /// </summary>
 public class BotPilot
@@ -28,6 +28,7 @@ public class BotPilot
 			.FirstOrDefault();
 		if (target == null)
 		{
+			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)YawEnum.IDLE);
 			return;
 		}
 
@@ -35,11 +36,12 @@ public class BotPilot
 		float heading = ship.Rotation - Mathf.Pi / 2;
 		float error = Mathf.AngleDifference(heading, (target.GlobalPosition - ship.GlobalPosition).Angle());
 		float correction = error - angularVelocity * ANGULAR_DAMPING;
+		YawEnum yaw = YawEnum.IDLE;
 		if (Mathf.Abs(correction) > AIM_TOLERANCE)
 		{
-			YawEnum yaw = correction > 0 ? YawEnum.RIGHT : YawEnum.LEFT;
-			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)yaw);
+			yaw = correction > 0 ? YawEnum.RIGHT : YawEnum.LEFT;
 		}
+		Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)yaw);
 		if (Mathf.Abs(error) < AIM_TOLERANCE && sinceLastShot >= FIRE_INTERVAL)
 		{
 			sinceLastShot = 0;

@@ -11,15 +11,11 @@ public partial class BaseSpaceShip : SpaceBody
 	public int MaxHealth { get; set; } = 100;
 	public int Health { get; private set; }
 
-	[Signal]
-	public delegate void EngineThrustChangedEventHandler();
-	private EngineThrustEnum _engineThrust = EngineThrustEnum.IDLE;
-	public EngineThrustEnum EngineThrust { get { return _engineThrust; } set { _engineThrust = value; EmitSignal(SignalName.EngineThrustChanged); } }
-
-	[Signal]
-	public delegate void YawChangedEventHandler();
-	private YawEnum _yaw = YawEnum.IDLE;
-	public YawEnum Yaw { get { return _yaw; } set { _yaw = value; EmitSignal(SignalName.YawChanged); } }
+	/// <summary>
+	/// Input held by the player; the last value received from the client, applied every physics tick.
+	/// </summary>
+	public EngineThrustEnum EngineThrust { get; set; } = EngineThrustEnum.IDLE;
+	public YawEnum Yaw { get; set; } = YawEnum.IDLE;
 
 	public override void _Ready()
 	{

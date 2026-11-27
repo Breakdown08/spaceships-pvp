@@ -1,9 +1,12 @@
 using Godot;
-using System;
-using SpaceShipsPvP.Network;
+using SpaceShipsPvP.Ships;
 
 namespace SpaceShipsPvP.Abilities;
 
+/// <summary>
+/// Turns and pushes the ship from its held input state once per physics tick,
+/// so the speed does not depend on how often a client sends input.
+/// </summary>
 [GlobalClass]
 public partial class MovableAbility : BaseAbility
 {
@@ -12,29 +15,19 @@ public partial class MovableAbility : BaseAbility
 	[Export]
 	double rotationSpeed = 50;
 
-	public override void _Ready()
+	public override void _PhysicsProcess(double delta)
 	{
-		if (Body != null)
+		if (!IsActive || Body == null)
 		{
-			Body.EngineThrustChanged += OnEngineThrustChanged;
-			Body.YawChanged += OnYawChanged;
+			return;
 		}
-	}
-
-	private void OnYawChanged()
-	{
-		if (IsActive)
+		if (Body.Yaw != YawEnum.IDLE)
 		{
 			Body.ApplyTorqueImpulse((float)rotationSpeed * (int)Body.Yaw);
 		}
-		
-	}
-	
-	private void OnEngineThrustChanged()
-	{
-		if (IsActive)
+		if (Body.EngineThrust != EngineThrustEnum.IDLE)
 		{
-			Body.ApplyForce(Body.Transform.Y * (int)Body.EngineThrust * (float)engineSpeed * (float)PlayerService.Instance.Delta);
+			Body.ApplyForce(Body.Transform.Y * (int)Body.EngineThrust * (float)engineSpeed * (float)delta);
 		}
 	}
 }

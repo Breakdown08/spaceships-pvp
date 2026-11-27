@@ -71,46 +71,54 @@ public partial class BaseSpaceShip : CharacterBody2D
 	public override void _Process(double delta)
 	{
 		healthBar.GlobalPosition = GlobalPosition + new Vector2(-healthBar.Size.X / 2, -48);
-		if (!IsLocal)
+		if (IsLocal && !Server.Instance.IsBot && Input.IsActionJustPressed("ui_accept"))
 		{
-			return;
-		}
-		if (Server.Instance.IsBot)
-		{
-			bot.Fly(this, delta);
-		}
-		else
-		{
-			HandlePlayerInput();
+			CombatService.Instance.RequestFire();
 		}
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		Position = Position.Lerp(positionOnServer, (float)delta * InterpolationSpeed);
+		if (!IsLocal)
+		{
+			return;
+		}
+		// Input goes out once per physics tick, not per rendered frame, so its rate does not depend on FPS.
+		if (Server.Instance.IsBot)
+		{
+			bot.Fly(this, delta);
+		}
+		else
+		{
+			SendHeldInput();
+		}
 	}
 
-	public void HandlePlayerInput()
+	/// <summary>
+	/// Sends the held state every tick, IDLE included, so the server always knows when a key is released.
+	/// </summary>
+	private void SendHeldInput()
 	{
+		EngineThrustEnum thrust = EngineThrustEnum.IDLE;
 		if (Input.IsActionPressed("ui_up"))
 		{
-			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.DIRECT);
+			thrust = EngineThrustEnum.DIRECT;
 		}
-		if (Input.IsActionPressed("ui_down"))
+		else if (Input.IsActionPressed("ui_down"))
 		{
-			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipEngineThrust, (int)EngineThrustEnum.REVERSE);
+			thrust = EngineThrustEnum.REVERSE;
 		}
+		YawEnum yaw = YawEnum.IDLE;
 		if (Input.IsActionPressed("ui_left"))
 		{
-			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)YawEnum.LEFT);
+			yaw = YawEnum.LEFT;
 		}
-		if (Input.IsActionPressed("ui_right"))
+		else if (Input.IsActionPressed("ui_right"))
 		{
-			Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)YawEnum.RIGHT);
+			yaw = YawEnum.RIGHT;
 		}
-		if (Input.IsActionJustPressed("ui_accept"))
-		{
-			CombatService.Instance.RequestFire();
-		}
+		Server.Instance.RPCId(1, Server.Instance.SetPlayerShipEngineThrust, (int)thrust);
+		Server.Instance.RPCId(1, Server.Instance.SetPlayerShipYaw, (int)yaw);
 	}
 }
