@@ -1,5 +1,8 @@
 using Godot;
 using System;
+using SpaceShipsPvP.Ships;
+
+namespace SpaceShipsPvP.Storage;
 
 public class ShipStorage : BaseSceneStorage
 {

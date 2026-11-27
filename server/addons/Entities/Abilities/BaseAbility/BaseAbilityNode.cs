@@ -1,9 +1,12 @@
-#if TOOLS
 using Godot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+
+namespace SpaceShipsPvP.Abilities;
+
+#if TOOLS
 
 [Tool]
 public partial class BaseAbilityNode : EditorPlugin

@@ -1,6 +1,8 @@
 using Godot;
 using System;
-using SpaceShipsServer.Ship;
+using SpaceShipsPvP.Entities;
+
+namespace SpaceShipsPvP.Ships;
 
 [GlobalClass]
 public partial class BaseSpaceShip : SpaceBody

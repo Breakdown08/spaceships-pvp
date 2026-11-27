@@ -4,12 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SpaceShipsServer.Ship
+namespace SpaceShipsPvP.Ships;
+
+public enum YawEnum
 {
-	public enum YawEnum
-	{
-		LEFT = -1,
-		IDLE = 0,
-		RIGHT = 1,  
-	}
+	LEFT = -1,
+	IDLE = 0,
+	RIGHT = 1,  
 }

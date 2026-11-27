@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+namespace SpaceShipsPvP.Ships;
+
 public enum YawEnum
 {
 	LEFT = -1,

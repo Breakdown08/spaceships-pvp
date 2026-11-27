@@ -1,7 +1,8 @@
 using Godot;
 using System;
-using SpaceShipsServer.Server;
-using SpaceShipsServer.singletones.server;
+using SpaceShipsPvP.Network;
+
+namespace SpaceShipsPvP.Entities;
 
 public abstract partial class SpaceBody : RigidBody2D
 {

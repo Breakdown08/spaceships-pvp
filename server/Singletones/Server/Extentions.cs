@@ -1,14 +1,13 @@
 using Godot;
 using System;
 
-namespace SpaceShipsServer.singletones.server
+namespace SpaceShipsPvP.Network;
+
+public static class Extentions
 {
-	public static class Extentions
+	public static object RPC(this Server server, Delegate method, params Variant[] args)
 	{
-		public static object RPC(this Server.Server server, Delegate method, params Variant[] args)
-		{
-			server.Rpc(method.Method.Name, args);
-			return 1;
-		}
+		server.Rpc(method.Method.Name, args);
+		return 1;
 	}
 }

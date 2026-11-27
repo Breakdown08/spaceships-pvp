@@ -1,6 +1,8 @@
 using Godot;
 using System;
-using SpaceShipsServer.Server;
+using SpaceShipsPvP.Network;
+
+namespace SpaceShipsPvP.Abilities;
 
 [GlobalClass]
 public partial class MovableAbility : BaseAbility

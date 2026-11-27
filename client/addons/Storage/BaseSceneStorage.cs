@@ -2,6 +2,8 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+namespace SpaceShipsPvP.Storage;
+
 public abstract class BaseSceneStorage
 {
 	private Dictionary<string, PackedScene> _storage = new Dictionary<string, PackedScene>();
@@ -15,7 +17,7 @@ public abstract class BaseSceneStorage
 
 	public void Register<T>()
 	{
-		Add<T>(generalPath + typeof(T).FullName + "/" + typeof(T).FullName + ".tscn");
+		Add<T>(generalPath + typeof(T).Name + "/" + typeof(T).Name + ".tscn");
 	}
 
 	private void Add<T>(string pathToScene)
@@ -33,4 +35,3 @@ public abstract class BaseSceneStorage
 		return Get<T>().Instantiate();
 	}
 }
-

@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace SpaceShipsPvP.Ships;
+
 public enum EngineThrustEnum
 {
     DIRECT = -1,

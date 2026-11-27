@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace SpaceShipsPvP.Entities;
+
 public partial class StarViewport : SubViewport
 {
 	private Sprite2D screen;

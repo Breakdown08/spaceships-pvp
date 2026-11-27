@@ -1,6 +1,7 @@
 using Godot;
 using System;
 
+namespace SpaceShipsPvP.Abilities;
 
 #if TOOLS
 public partial class BaseAbilityNode : EditorPlugin

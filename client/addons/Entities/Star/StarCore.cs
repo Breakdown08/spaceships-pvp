@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace SpaceShipsPvP.Entities;
+
 public partial class StarCore : Node3D
 {
 	Node3D shape;

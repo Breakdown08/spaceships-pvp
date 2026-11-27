@@ -1,9 +1,8 @@
 using Godot;
 using System;
-using SpaceShipsServer.Server;
-using SpaceShipsServer.singletones.server;
+using SpaceShipsPvP.Network;
 
-
+namespace SpaceShipsPvP.Ships;
 
 [GlobalClass]
 public partial class BaseSpaceShip : CharacterBody2D
