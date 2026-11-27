@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  GODOT_VERSION: 4.7.2
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server and client declare the same RPCs
+        run: scripts/check-rpc.sh
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build server
+        run: dotnet build server/SpaceShipsServer.csproj -warnaserror
+      - name: Build client
+        run: dotnet build client/SpaceShipsClient.csproj -warnaserror
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-mono-${{ env.GODOT_VERSION }}
+      - name: Download Godot .NET
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_mono_linux_x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+      - name: Locate Godot
+        run: echo "GODOT=$(find ~/godot -type f -name 'Godot_v*_mono_linux.x86_64' | head -1)" >> "$GITHUB_ENV"
+      - name: Import and build projects
+        run: |
+          for side in server client; do
+            # The editor may crash on exit after a headless import; the import itself is done by then.
+            "$GODOT" --headless --path "$side" --import || true
+            test -d "$side/.godot/imported"
+            dotnet build "$side"/*.csproj
+          done
+      - name: Two bots shoot each other
+        run: scripts/smoke.sh 30
