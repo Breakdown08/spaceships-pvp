@@ -3,15 +3,20 @@
 A small multiplayer 2D space shooter on **Godot 4.7 with C# (.NET 8)**: an authoritative
 dedicated server and a client, talking over WebSocket RPC.
 
-I wrote it solo in October–November 2023 on Godot 4.1 (.NET 6/7). In November 2026 I ported it
-to Godot 4.7 / .NET 8 and finished the playable slice: two clients fly and shoot each other,
-the server decides every hit. The commit history keeps both parts with their real dates.
+I wrote it solo, by hand, in October–November 2023 on Godot 4.1 (.NET 6/7). In November 2026 I
+ported it to Godot 4.7 / .NET 8 and finished the playable slice with an AI coding agent (Claude
+Code): two clients fly and shoot each other, the server decides every hit. I accepted that work
+by running it, not by reading a green build: the smoke test and CI below. The commit history
+keeps both parts with their real dates.
 
 ## What it shows
 
 - **Authoritative server.** Clients send only input (thrust, yaw, fire). The server runs the
   physics (`RigidBody2D`), checks the weapon cooldown, simulates projectiles, detects hits,
   applies damage and respawns ships. Clients render the state and smooth positions.
+- **Input as held state.** A client sends the state of its keys once per physics tick; the server
+  keeps the last value and applies it once per tick, so turning and thrust do not depend on the
+  client's frame rate or on how many messages it sends.
 - **Service layer.** `Server` is an autoload node; game logic lives in plain C# services
   (`PlayerService`, `CombatService`, `StorageService`, `PeerService`). Each service file also holds
   its part of the `partial class Server` with the RPCs it needs, so networking and logic for one
@@ -50,7 +55,7 @@ flowchart LR
 
 | RPC | Direction | Purpose |
 | --- | --- | --- |
-| `SetPlayerShipYaw`, `SetPlayerShipEngineThrust` | client → server | input; the server clamps values and ignores unknown peers |
+| `SetPlayerShipYaw`, `SetPlayerShipEngineThrust` | client → server | held input, sent every physics tick; the server clamps values and ignores unknown peers |
 | `Fire` | client → server | request a shot; cooldown is checked on the server |
 | `SpawnPlayer`, `RemovePlayer` | server → clients | ship lifecycle; a late joiner gets the ships already in the game |
 | `UpdatePlayerTransform` | server → clients | position and rotation every physics tick (unreliable) |
