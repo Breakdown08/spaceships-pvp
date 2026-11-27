@@ -12,12 +12,17 @@ config_version=5
 
 config/name="SpaceShipsClient"
 run/main_scene="res://map.tscn"
+run/max_fps=120
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Server="*res://Singletons/Server/Server.cs"
+
+[display]
+
+window/vsync/vsync_mode=0
 
 [dotnet]
 
