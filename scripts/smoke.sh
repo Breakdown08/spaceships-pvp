@@ -15,14 +15,17 @@ sleep 3
 "$GODOT" --headless --path "$ROOT/client" -- --bot > "$LOGS/client1.log" 2>&1 &
 "$GODOT" --headless --path "$ROOT/client" -- --bot > "$LOGS/client2.log" 2>&1 &
 sleep "$SECONDS_TO_RUN"
+# Only what was logged while the game ran counts: a killed Godot prints teardown noise.
+for log in "$LOGS"/*.log; do
+	wc -l < "$log" > "$log.live-lines"
+done
 kill $(jobs -p) 2>/dev/null || true
 wait 2>/dev/null || true
 
 echo "--- server log (game events)"
 grep -E "listening|connected|Spawned|hit peer|destroyed" "$LOGS/server.log" | head -20 || true
 
-# Engine leak reports on a killed process are noise; script errors and C# exceptions are not.
-errors=$(cat "$LOGS"/*.log | grep -E "ERROR|Exception" | grep -vE "at exit|Unreferenced static string|Pages in use" || true)
+errors=$(for log in "$LOGS"/*.log; do head -n "$(cat "$log.live-lines")" "$log"; done | grep -E "ERROR|Exception" || true)
 
 shooters=$(grep -oE "^Peer [0-9]+ hit peer" "$LOGS/server.log" | sort -u | wc -l)
 hits=$(grep -c " hit peer " "$LOGS/server.log" || true)
